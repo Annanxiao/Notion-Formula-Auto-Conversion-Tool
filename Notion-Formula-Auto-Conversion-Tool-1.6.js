@@ -409,7 +409,8 @@
             selection.removeAllRanges();
             selection.addRange(range);
 
-            targetNode.parentElement.focus();
+            const focusTarget = targetNode.parentElement?.closest('[contenteditable="true"]') || editor;
+            focusTarget.focus();
             document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
             await sleep(50);
 
